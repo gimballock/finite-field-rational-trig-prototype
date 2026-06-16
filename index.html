@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finite-Field Rational-Trig Tile Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel controls" aria-label="Game configuration">
+        <div>
+          <p class="eyebrow">Exact tile game prototype</p>
+          <h1>Finite-Field / Rational-Trig Grid</h1>
+          <p class="summary">
+            Configure a patch atlas, then move through a player-centered Euclidean frame with invisible transition functions.
+          </p>
+        </div>
+
+        <form id="configForm" class="config-grid">
+          <label>
+            Patch width
+            <input id="widthInput" type="number" min="8" max="120" value="40" />
+          </label>
+          <label>
+            Patch height
+            <input id="heightInput" type="number" min="8" max="90" value="28" />
+          </label>
+          <label>
+            Seed
+            <input id="seedInput" type="number" min="0" max="999999" value="1729" />
+          </label>
+          <label>
+            View radius
+            <input id="radiusInput" type="number" min="2" max="40" value="9" />
+          </label>
+          <label>
+            Topology
+            <select id="topologyInput">
+              <option value="plane">Plane: infinite patch grid</option>
+              <option value="torus" selected>Torus: 4-patch atlas</option>
+              <option value="sphere">Sphere: cube atlas</option>
+              <option value="mobius">Möbius strip</option>
+              <option value="klein">Klein bottle</option>
+              <option value="genus2">Genus-2 surface</option>
+              <option value="hyperbolic">Hyperbolic patch tree</option>
+            </select>
+          </label>
+          <label>
+            World features
+            <select id="featureInput">
+              <option value="mixed" selected>Mixed conics + polygons</option>
+              <option value="conics">Conic landmarks</option>
+              <option value="polygons">Polygon ruins</option>
+              <option value="residue">Finite-field residue shrines</option>
+              <option value="sparse">Sparse landmarks</option>
+            </select>
+          </label>
+          <label>
+            Motion
+            <select id="motionInput">
+              <option value="step" selected>Exact tile step</option>
+              <option value="momentum">Symplectic momentum</option>
+              <option value="shear">Symplectic shear momentum</option>
+              <option value="vortex">Symplectic vortex momentum</option>
+            </select>
+          </label>
+          <label>
+            Prime p
+            <input id="primeInput" type="number" min="3" max="97" value="17" />
+          </label>
+          <button type="submit">Regenerate world</button>
+        </form>
+
+        <div class="legend">
+          <span><i class="swatch player"></i>player</span>
+          <span><i class="swatch wall"></i>wall</span>
+          <span><i class="swatch water"></i>water</span>
+          <span><i class="swatch mana"></i>residue / mana</span>
+          <span><i class="swatch range"></i>rational feature</span>
+        </div>
+      </section>
+
+      <section class="panel board-panel" aria-label="Game board">
+        <canvas id="gameCanvas" width="960" height="672" tabindex="0" aria-label="Tile game canvas"></canvas>
+        <div class="status-row">
+          <output id="statusOutput"></output>
+          <button id="focusButton" type="button">Focus controls</button>
+        </div>
+      </section>
+
+      <section class="panel notes">
+        <h2>What this prototype demonstrates</h2>
+        <ul>
+          <li><strong>Patch atlas:</strong> the world is made of local Euclidean patches connected by transition functions.</li>
+          <li><strong>Invisible seams:</strong> rendering transports nearby patches into the player frame before drawing.</li>
+          <li><strong>Visibility ball:</strong> the view radius is fog-of-war; chart size and visibility are separate.</li>
+          <li><strong>World features:</strong> conics, polygons, and residue structures are generated as terrain inside patches.</li>
+          <li><strong>Motion model:</strong> exact stepping or integer symplectic-style momentum can be selected.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
